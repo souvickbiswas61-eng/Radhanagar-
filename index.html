@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Radhanagar Boy’s Club</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102b46;
+      --blue: #174b70;
+      --gold: #e8bd69;
+      --bg: #f3f6fa;
+      --ink: #172536;
+      --muted: #66778a;
+      --green: #16845b;
+      --red: #c33d45;
+      --card: #fff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif; }
+    header { background: linear-gradient(130deg, #0d2338, var(--blue)); color: white; padding: 18px max(18px, calc((100% - 1050px) / 2)); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); font-size: 20px; font-weight: 900; }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 3px 0 0; color: #d5e4f0; font-size: 12px; }
+    main { width: min(1050px, 100%); margin: 24px auto; padding: 0 16px 40px; }
+    .hero { margin-bottom: 20px; padding: 34px 22px; border-radius: 24px; background: linear-gradient(135deg, var(--navy), #23658a); color: white; text-align: center; }
+    .hero h2 { margin: 8px 0; font-size: clamp(26px, 5vw, 38px); }
+    .hero p { margin: 0 0 20px; color: #dceaf4; }
+    .card { margin: 14px 0; padding: 20px; border-radius: 18px; background: var(--card); box-shadow: 0 6px 24px #142c4210; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .hidden { display: none !important; }
+    h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .field { display: block; margin: 12px 0; }
+    .field span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid #d7e0e9; border-radius: 10px; background: white; color: var(--ink); font: inherit; }
+    .btn, .navbtn { border: 0; border-radius: 10px; padding: 11px 15px; font: inherit; font-weight: 700; cursor: pointer; }
+    .btn { background: var(--gold); color: #182b3c; }
+    .btn.dark { background: var(--navy); color: white; }
+    .btn.secondary { background: #e9f0f6; color: var(--navy); }
+    .btn.danger { background: #ffeaeb; color: var(--red); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .navbtn { border: 1px solid #d8e2eb; background: white; color: var(--ink); }
+    .navbtn.active { background: var(--navy); color: white; }
+    .stat { color: var(--navy); font-size: 28px; font-weight: 800; }
+    .pill { display: inline-block; padding: 5px 9px; border-radius: 99px; font-size: 12px; font-weight: 750; }
+    .paid { background: #e2f5ec; color: #11734d; }
+    .due { background: #fff0dc; color: #995d08; }
+    .admin { background: #e8efff; color: #3457a5; }
+    .notice { padding: 12px; border-radius: 12px; background: #fff6df; color: #75500c; font-size: 13px; }
+    .success { color: var(--green); }
+    .dangertext { color: var(--red); }
+    .table-wrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #edf1f5; text-align: left; }
+    th { color: #607184; font-size: 12px; }
+    td .btn { padding: 7px 10px; font-size: 12px; }
+    .topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .qr-placeholder { display: grid; place-items: center; width: min(280px, 100%); aspect-ratio: 1; margin: 14px auto; border: 2px dashed #cbd6e1; border-radius: 14px; color: var(--muted); text-align: center; padding: 24px; }
+    .qr-image { display: block; max-width: min(100%, 360px); max-height: 360px; margin: 14px auto; border-radius: 12px; }
+    footer { padding: 20px; color: #8090a0; text-align: center; font-size: 12px; }
+    @media (max-width: 560px) { main { margin-top: 14px; } .card { padding: 16px; } .hero { padding: 26px 16px; } table { font-size: 12px; } th, td { padding: 8px 5px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">RB</div>
+      <div><h1>Radhanagar Boy’s Club</h1><p>Membership &amp; Payment Portal</p></div>
+    </div>
+  </header>
+  <main>
+    <section id="welcome" class="hero">
+      <div style="font-size:13px;letter-spacing:2px;color:#e8bd69">WELCOME TO</div>
+      <h2>Radhanagar Boy’s Club</h2>
+      <p>একসাথে • একতার বন্ধনে • আমাদের ক্লাব</p>
+      <button class="btn" onclick="showPage('auth')">Sign In / Join Club</button>
+    </section>
+
+    <section id="auth" class="card hidden">
+      <h2>Member Sign In</h2>
+      <p class="muted">নতুন সদস্য হলে নাম ও ফোন নম্বর দিয়ে রেজিস্ট্রেশন করুন।</p>
+      <form id="loginForm">
+        <label class="field"><span>আপনার নাম</span><input id="name" autocomplete="name" placeholder="সম্পূর্ণ নাম" required maxlength="80"></label>
+        <label class="field"><span>মোবাইল নম্বর</span><input id="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}" placeholder="১০ সংখ্যার ফোন নম্বর" required></label>
+        <label class="field"><span>প্রবেশের ধরন</span><select id="mode"><option value="member">Member</option><option value="admin">Admin (ডেমো)</option></select></label>
+        <button class="btn dark" type="submit">Continue</button>
+        <button class="btn secondary" type="button" onclick="showPage('welcome')">Back</button>
+      </form>
+      <p class="notice" style="margin-top:16px">এটি শুধুমাত্র ব্রাউজার-ভিত্তিক ডেমো। কোনো OTP, সার্ভার, বা নিরাপদ Admin অনুমোদন নেই; বাস্তব সদস্য/পেমেন্ট তথ্য ব্যবহার করবেন না।</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="card topline">
+        <div><div class="muted" id="roleLabel">Member Portal</div><h2 id="hello" style="margin:4px 0">Welcome</h2></div>
+        <button class="btn secondary" onclick="logout()">Sign Out</button>
+      </div>
+      <nav aria-label="Portal sections">
+        <button class="navbtn active" data-tab="dashboard">Dashboard</button>
+        <button class="navbtn" data-tab="members">Member List</button>
+        <button class="navbtn" data-tab="payment">Payment</button>
+        <button class="navbtn" data-tab="history">Payment History</button>
+        <button id="adminTab" class="navbtn hidden" data-tab="adminPanel">Control Panel</button>
+      </nav>
+      <section id="dashboard" class="view">
+        <div class="grid">
+          <div class="card"><div class="muted">এই মাসের Payment</div><div class="stat" id="myStatus">Due</div><div class="muted">৩ তারিখের মধ্যে</div></div>
+          <div class="card"><div class="muted">মোট সদস্য</div><div class="stat" id="memberCount">0</div><div class="muted">Club Members</div></div>
+        </div>
+        <div class="card"><h3>Payment Reminder</h3><p>প্রতি মাসের ৩ তারিখের মধ্যে পেমেন্ট করুন। ৪ তারিখ থেকে বকেয়া হিসেবে দেখানো হবে।</p><div id="dueNotice" class="notice hidden">আপনার এই মাসের Payment Due। অনুগ্রহ করে পেমেন্ট করুন।</div></div>
+        <div class="card"><h3>Club WhatsApp Group</h3><p class="muted">Admin-এর দেওয়া invite link দিয়ে গ্রুপে যোগ দিন।</p><a id="waLink" href="#" target="_blank" rel="noopener noreferrer"><span class="btn">Join WhatsApp Group</span></a></div>
+      </section>
+      <section id="members" class="view hidden card">
+        <h3>সকল সদস্য</h3><p class="muted">সদস্যদের নাম ও ফোন নম্বর।</p>
+        <div class="table-wrap"><table><thead><tr><th>নাম</th><th>ফোন নম্বর</th><th>Role</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+      </section>
+      <section id="payment" class="view hidden card" style="text-align:center">
+        <h3>Monthly Membership Payment</h3><p>Admin-এর দেওয়া QR Code স্ক্যান করে পেমেন্ট করুন।</p>
+        <img id="qrImage" class="qr-image hidden" alt="Club payment QR">
+        <div id="qrPlaceholder" class="qr-placeholder">Admin এখনো কোনো Payment QR যোগ করেননি।</div>
+        <p><b>UPI ID: souvickbiswas61@okaxis</b></p>
+        <p class="muted">পেমেন্টের পরে Admin-কে জানিয়ে দিন। Admin যাচাই করে Paid মার্ক করবেন।</p>
+        <button class="btn secondary" onclick="openTab('history')">View Payment History</button>
+      </section>
+      <section id="history" class="view hidden card">
+        <h3>Payment History</h3>
+        <div class="table-wrap"><table><thead><tr><th>মাস</th><th>তারিখ</th><th>অবস্থা</th><th>যাচাই করেছেন</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+      </section>
+      <section id="adminPanel" class="view hidden">
+        <div class="grid">
+          <div class="card"><div class="muted">Total Members</div><div class="stat" id="totalMembers">0</div></div>
+          <div class="card"><div class="muted">Paid This Month</div><div class="stat success" id="paidCount">0</div></div>
+          <div class="card"><div class="muted">Payment Due</div><div class="stat dangertext" id="dueCount">0</div></div>
+        </div>
+        <div class="card"><h3>সদস্যদের Payment Control</h3><div class="table-wrap"><table><thead><tr><th>সদস্য</th><th>ফোন</th><th>এই মাস</th><th>Action</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+        <div class="grid">
+          <div class="card"><h3>নতুন Admin তৈরি</h3><p class="muted">আগে থেকে রেজিস্টার করা সদস্যকে Admin করুন।</p><label class="field"><span>সদস্য নির্বাচন</span><select id="promoteSelect"></select></label><button class="btn dark" onclick="promote()">Make Admin</button></div>
+          <div class="card"><h3>Payment QR পরিবর্তন</h3><p class="muted">নতুন QR ছবিটি নির্বাচন করুন।</p><input type="file" id="qrUpload" accept="image/*"><button class="btn dark" style="margin-top:12px" onclick="changeQR()">Update QR</button></div>
+          <div class="card"><h3>WhatsApp Group Link</h3><label class="field"><span>Invite URL</span><input id="waInput" type="url" placeholder="https://chat.whatsapp.com/..."></label><button class="btn dark" onclick="saveWA()">Save Link</button></div>
+        </div>
+        <p class="notice">ডেমো সতর্কতা: Admin-এর অনুমতি ও সব তথ্য শুধু এই ব্রাউজারে সংরক্ষিত। বাস্তব ব্যবহারের জন্য server-side authentication এবং authorization প্রয়োজন।</p>
+      </section>
+    </section>
+  </main>
+  <footer>Radhanagar Boy’s Club • Membership Portal</footer>
+
+  <script>
+    const STORAGE_KEY = "rbc_portal_demo_v1";
+    let data = readData();
+    let currentUserId = sessionStorage.getItem("rbc_user");
+
+    function readData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return { members: [], payments: {}, qr: "", whatsapp: "" };
+      try {
+        const parsed = JSON.parse(saved);
+        if (!parsed || !Array.isArray(parsed.members) || !parsed.payments) throw new Error("Invalid saved portal data");
+        return parsed;
+      } catch (error) {
+        console.error("Could not read saved portal data:", error);
+        return { members: [], payments: {}, qr: "", whatsapp: "" };
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function showPage(id) {
+      ["welcome", "auth", "app"].forEach(page => document.getElementById(page).classList.toggle("hidden", page !== id));
+    }
+
+    function monthKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function paymentFor(memberId, month = monthKey()) {
+      return data.payments[month]?.[memberId] || null;
+    }
+
+    function openTab(id) {
+      if (id === "adminPanel" && !isAdmin()) return;
+      document.querySelectorAll(".view").forEach(view => view.classList.toggle("hidden", view.id !== id));
+      document.querySelectorAll(".navbtn").forEach(button => button.classList.toggle("active", button.dataset.tab === id));
+    }
+
+    function isAdmin() {
+      return data.members.find(member => member.id === currentUserId)?.role === "admin";
+    }
+
+    function login(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const requestedRole = document.getElementById("mode").value;
+      if (!/^[0-9]{10}$/.test(phone)) {
+        alert("১০ সংখ্যার সঠিক ফোন নম্বর লিখুন।");
+        return;
+      }
+      let member = data.members.find(item => item.phone === phone);
+      if (member) {
+        if (member.name !== name) {
+          alert("এই ফোন নম্বরটি অন্য নামে রেজিস্টার করা আছে।");
+          return;
+        }
+      } else {
+        member = { id: crypto.randomUUID(), name, phone, role: requestedRole };
+        data.members.push(member);
+        saveData();
+      }
+      currentUserId = member.id;
+      sessionStorage.setItem("rbc_user", member.id);
+      document.getElementById("loginForm").reset();
+      render();
+      showPage("app");
+      openTab("dashboard");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("rbc_user");
+      currentUserId = null;
+      showPage("welcome");
+    }
+
+    function render() {
+      const member = data.members.find(item => item.id === currentUserId);
+      if (!member) {
+        currentUserId = null;
+        sessionStorage.removeItem("rbc_user");
+        showPage("welcome");
+        return;
+      }
+      const admin = isAdmin();
+      document.getElementById("hello").textContent = `Welcome, ${member.name}`;
+      document.getElementById("roleLabel").textContent = admin ? "Admin Portal" : "Member Portal";
+      document.getElementById("adminTab").classList.toggle("hidden", !admin);
+      document.getElementById("memberCount").textContent = data.members.length;
+      document.getElementById("totalMembers").textContent = data.members.length;
+
+      const month = monthKey();
+      const paid = data.members.filter(item => paymentFor(item.id, month)?.status === "paid").length;
+      document.getElementById("paidCount").textContent = paid;
+      document.getElementById("dueCount").textContent = data.members.length - paid;
+      const myPayment = paymentFor(member.id, month);
+      document.getElementById("myStatus").textContent = myPayment?.status === "paid" ? "Paid" : "Due";
+      document.getElementById("myStatus").className = `stat ${myPayment?.status === "paid" ? "success" : "dangertext"}`;
+      document.getElementById("dueNotice").classList.toggle("hidden", myPayment?.status === "paid");
+
+      document.getElementById("memberRows").innerHTML = data.members.map(item =>
+        `<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.phone)}</td><td><span class="pill ${item.role === "admin" ? "admin" : ""}">${item.role === "admin" ? "Admin" : "Member"}</span></td></tr>`
+      ).join("");
+
+      const history = Object.entries(data.payments)
+        .flatMap(([paymentMonth, entries]) => entries[member.id] ? [{ month: paymentMonth, ...entries[member.id] }] : [])
+        .sort((a, b) => b.month.localeCompare(a.month));
+      document.getElementById("historyRows").innerHTML = history.length ? history.map(item =>
+        `<tr><td>${escapeHTML(item.month)}</td><td>${escapeHTML(item.date || "—")}</td><td><span class="pill ${item.status === "paid" ? "paid" : "due"}">${item.status === "paid" ? "Paid" : "Due"}</span></td><td>${escapeHTML(item.verifiedBy || "—")}</td></tr>`
+      ).join("") : '<tr><td colspan="4" class="muted">কোনো payment history নেই।</td></tr>';
+
+      document.getElementById("adminRows").innerHTML = data.members.map(item => {
+        const itemPayment = paymentFor(item.id, month);
+        const isPaid = itemPayment?.status === "paid";
+        return `<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.phone)}</td><td><span class="pill ${isPaid ? "paid" : "due"}">${isPaid ? "Paid" : "Due"}</span></td><td><button class="btn ${isPaid ? "danger" : "dark"}" onclick="setPaid('${item.id}', ${!isPaid})">${isPaid ? "Mark Due" : "Mark Paid"}</button></td></tr>`;
+      }).join("");
+
+      const promoteSelect = document.getElementById("promoteSelect");
+      promoteSelect.innerHTML = data.members.filter(item => item.role !== "admin")
+        .map(item => `<option value="${item.id}">${escapeHTML(item.name)} — ${escapeHTML(item.phone)}</option>`).join("");
+      promoteSelect.disabled = promoteSelect.options.length === 0;
+      document.getElementById("waInput").value = data.whatsapp || "";
+      document.getElementById("waLink").href = isSafeWhatsAppUrl(data.whatsapp) ? data.whatsapp : "#";
+      document.getElementById("qrImage").src = data.qr || "";
+      document.getElementById("qrImage").classList.toggle("hidden", !data.qr);
+      document.getElementById("qrPlaceholder").classList.toggle("hidden", Boolean(data.qr));
+    }
+
+    function setPaid(memberId, shouldPay) {
+      if (!isAdmin()) return;
+      const month = monthKey();
+      data.payments[month] ||= {};
+      data.payments[month][memberId] = shouldPay
+        ? { status: "paid", date: new Date().toLocaleDateString(), verifiedBy: data.members.find(item => item.id === currentUserId).name }
+        : { status: "due", date: "—", verifiedBy: "—" };
+      saveData();
+      render();
+    }
+
+    function promote() {
+      if (!isAdmin()) return;
+      const member = data.members.find(item => item.id === document.getElementById("promoteSelect").value);
+      if (!member) return;
+      member.role = "admin";
+      saveData();
+      render();
+    }
+
+    function changeQR() {
+      if (!isAdmin()) return;
+      const file = document.getElementById("qrUpload").files[0];
+      if (!file) {
+        alert("একটি QR image নির্বাচন করুন।");
+        return;
+      }
+      if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+        alert("২ MB-এর কম একটি image নির্বাচন করুন।");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        data.qr = reader.result;
+        saveData();
+        render();
+      };
+      reader.onerror = () => alert("QR image পড়া যায়নি।");
+      reader.readAsDataURL(file);
+    }
+
+    function saveWA() {
+      if (!isAdmin()) return;
+      const url = document.getElementById("waInput").value.trim();
+      if (url && !isSafeWhatsAppUrl(url)) {
+        alert("সঠিক WhatsApp invite link দিন।");
+        return;
+      }
+      data.whatsapp = url;
+      saveData();
+      render();
+    }
+
+    function isSafeWhatsAppUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" && url.hostname === "chat.whatsapp.com";
+      } catch {
+        return false;
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", login);
+    document.querySelectorAll(".navbtn").forEach(button => button.addEventListener("click", () => openTab(button.dataset.tab)));
+    if (currentUserId && data.members.some(member => member.id === currentUserId)) {
+      render();
+      showPage("app");
+    }
+  </script>
+</body>
+</html>
